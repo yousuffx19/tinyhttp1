@@ -53,11 +53,11 @@ void mapRequest(int socketd, char *method, char *path, char *version){
 	char response[4096];
 	char returnType[16];
 	if(!isValidMethod(method)){
-		generateResponse("405 Method Not Allowed", strlen("405 Method Not Allowed"), "text/plain", response);
+		generateResponse("405 Method Not Allowed", strlen("405 Method Not Allowed"), "text/plain", 200, "OK", response);
 		send(socketd, response, sizeof(response), 0);
 	}
 	if(!strcmp(path, "/hello")){
-		generateResponse("Hi", strlen("Hi"), "text/plain", response);
+		generateResponse("Hi", strlen("Hi"), "text/plain", 200, "OK", response);
 		send(socketd, response, sizeof(response),0);
 	}
 	else if(!strcmp(path, "/about")){
@@ -68,7 +68,7 @@ void mapRequest(int socketd, char *method, char *path, char *version){
 	else{
 		getReturnType(path, returnType);
 		if(!strcmp(returnType, "invalid")){
-			 generateResponse("File type not supported...", strlen("File type not supported..."), "text/plain", response);
+			 generateResponse("File type not supported...", strlen("File type not supported..."), "text/plain", 200, "OK", response);
                 	 send(socketd, response, sizeof(response), 0);
 			 return;
 		}
@@ -91,11 +91,11 @@ void mapRequest(int socketd, char *method, char *path, char *version){
 			if(isFolder == 1){
 				char folderBuffer[4096];
 				generateDirectoryHTML(originalPath+1, folderBuffer, path);
-				generateResponse(folderBuffer, strlen(folderBuffer), "text/html", response);
+				generateResponse(folderBuffer, strlen(folderBuffer), "text/html", 200, "OK", response);
                         	sendResponse(socketd, response, sizeof(response));
 				return;
 			}	
-			generateResponse("404 Not Found", strlen("404 Not Found"), "text/plain", response);
+			generateResponse("404 Not Found", strlen("404 Not Found"), "text/plain", 404, "Not Found", response);
                         sendResponse(socketd, response, sizeof(response));
 			return;	
 		}

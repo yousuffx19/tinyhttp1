@@ -40,14 +40,14 @@ void getReturnType(char* filename, char* buffer){
 }
 			
 			
-void generateResponse(char *responseBody,size_t length, char *returnType, char *buffer){
+void generateResponse(char *responseBody,size_t length, char *returnType, int responseCode, char* message, char *buffer){
         char response[8192];
-        int len = snprintf(response, sizeof(response), "HTTP/1.1 200 OK\r\n"
+        int len = snprintf(response, sizeof(response), "HTTP/1.1 %d %s\r\n"
     "Content-Type: %s\r\n"
     "Content-Length: %zu\r\n"
     "Connection: close\r\n"
     "\r\n"
-    "%s",returnType, length, responseBody);
+    "%s", responseCode, message, returnType, length, responseBody);
         strcpy(buffer, response);
 }
 
